@@ -8,11 +8,12 @@
 <meta name="description" content="TopNote picks your outfit and fragrance each morning from the weather, your calendar and who you'll see. Join the iPhone beta.">
 <meta property="og:title" content="TopNote: your outfit and scent, picked each morning">
 <meta property="og:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. Join the iPhone beta.">
-<meta property="og:image" content="https://topnote.n0va.tech/images/today.jpg">
+<meta property="og:image" content="https://gettopnote.app/images/today.jpg">
 <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1714" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://gettopnote.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -165,7 +166,7 @@ footer a{color:var(--soft)}
 {
   const API = 'https://jmu-football-tracker-188fd6dfae1f.herokuapp.com/api/waitlist';
   // Only the real site sends signups; anywhere else (a preview) pretends, so nothing junk lands on the list.
-  const LIVE = location.hostname === 'topnote.n0va.tech';
+  const LIVE = /^(www\.)?gettopnote\.app$/.test(location.hostname);
   const chips = (el, name, opts) => {
     el.innerHTML = opts.map(([v, l]) => `<label class="pick"><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('');
     // Tapping a chosen chip again clears it, since both questions are optional.
@@ -210,7 +211,7 @@ footer a{color:var(--soft)}
           throw new Error(msg || 'Couldn’t join just now. Try again in a minute.');
         }
       } else {
-        document.getElementById('doneNote').textContent = 'Preview only: nothing was sent. On topnote.n0va.tech this joins the real list.';
+        document.getElementById('doneNote').textContent = 'Preview only: nothing was sent. On gettopnote.app this joins the real list.';
       }
       form.classList.add('sent');
     } catch (ex) {
