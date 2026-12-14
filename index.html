@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopNote beta waitlist</title>
-<meta name="claude:search" content="A waitlist page for TopNote, an iPhone app that picks your outfit and fragrance each morning. Visitors read what the app does, see screenshots of the app and join the beta with their email and two optional questions. Warm linen and cognac colors with a serif headline, like an app landing page or product launch page.">
+<meta name="claude:search" content="A waitlist page for TopNote, an iPhone app that picks your outfit and fragrance each morning. Visitors read what the app does, watch a short looping demo and screenshots of the app, and join the beta with their email and two optional questions. Warm linen and cognac colors with a serif headline, like an app landing page or product launch page.">
 <meta name="description" content="TopNote picks your outfit and fragrance each morning from the weather, your calendar and who you'll see. Join the iPhone beta.">
 <meta property="og:title" content="TopNote: your outfit and scent, picked each morning">
 <meta property="og:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. Join the iPhone beta.">
-<meta property="og:image" content="https://gettopnote.app/images/today.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gettopnote.app/">
+<meta property="og:site_name" content="TopNote">
+<meta property="og:image" content="https://gettopnote.app/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TopNote: your outfit and scent, picked every morning. The Today screen shows a pick of a dark green knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TopNote: your outfit and scent, picked each morning">
+<meta name="twitter:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. Join the iPhone beta.">
+<meta name="twitter:image" content="https://gettopnote.app/images/share.jpg">
+<meta name="twitter:image:alt" content="TopNote: your outfit and scent, picked every morning.">
 <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1714" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
@@ -29,7 +40,7 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin-inline:auto}
 .phone{background:#120e0b;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(43,33,28,.45),0 0 0 1px rgba(0,0,0,.08)}
-.phone img{border-radius:34px;width:100%;height:auto}
+.phone img,.phone video{border-radius:34px;width:100%;height:auto;display:block;background:#F7F4EF}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,7 +119,16 @@ form.sent .ask{display:none}form.sent .done{display:grid}
 </div>
 </form>
 </div>
-<div class="shot"><div class="phone"><img src="images/today.jpg" alt="TopNote's Today screen: 49° and dry, seeing CS 456 and two others. Today's pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Lattafa Honor and Glory, with the reason: CS 456 last saw the stone pants 5 days ago." width="390" height="844"></div></div>
+<div class="shot"><div class="phone"><video id="demo" autoplay muted loop playsinline preload="metadata" poster="images/today.jpg" width="390" height="844" aria-label="A short demo of TopNote's Today screen. The morning pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais, because Book club last saw the stone pants 5 days ago. Swiping shows two other picks, then tapping Wearing this logs the outfit."><source src="images/demo.webm" type="video/webm"><source src="images/demo.mp4" type="video/mp4"><img src="images/today.jpg" alt="TopNote's Today screen: 49° and dry, seeing Book club and two others. Today's pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais, with the reason: Book club last saw the stone pants 5 days ago." width="390" height="844"></video></div></div>
+<script>
+{
+  // Respect reduced motion: show the still poster and don't play.
+  const v = document.getElementById('demo');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => { if (rm.matches) { v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0; } else { v.play().catch(() => {}); } };
+  apply(); rm.addEventListener('change', apply);
+}
+</script>
 </section>
 </div>
 </div>
