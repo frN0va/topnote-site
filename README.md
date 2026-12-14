@@ -1,15 +1,26 @@
-# TopNote waitlist
+# TopNote site
 
-The beta waitlist page for TopNote, served at https://gettopnote.app by GitHub Pages.
+The website for TopNote, served at https://gettopnote.app by GitHub Pages.
 
-Signups go to the JMU Football Tracker server (`POST /api/waitlist`), which keeps them in their own
-collection. Only this address sends real signups; anywhere else the form shows a preview message.
+- `main` is what's live: the beta waitlist, `admin.html` and `privacy.html`.
+- `launch` is the site for when the app is on the App Store: home, support, press kit, privacy and a 404 page.
+  It replaces the waitlist, so merge it into `main` only when the app is out.
 
-## See who signed up
+## Before switching to the launch site
 
-Log in to the tracker admin, then open `/api/waitlist` (JSON) or `/api/waitlist?format=csv` with the
-admin token, or ask me to add a page for it.
+1. Put the App Store link in `site.js` (`appStoreUrl`). The "Coming soon" buttons turn into Apple's badge.
+2. Download Apple's black "Download on the App Store" badge from App Store Marketing Tools and save it as
+   `images/app-store-badge.svg`. Don't redraw it.
+3. Uncomment the Smart App Banner line in `index.html` and put in the App Store ID.
+4. Fill in every value marked `data-tbd` (final price, minimum iOS, release date, what pauses after the trial,
+   full-size icon). Open any page away from gettopnote.app, or add `?preview`, to see a list of what's left.
+5. Add real reviews to `site.js` (`reviews`) once you have permission to quote them. The section stays hidden until then.
+
+## Waitlist signups
+
+Signups from the waitlist went to the JMU Football Tracker server (`POST /api/waitlist`). See them on the
+admin page, or at `/api/waitlist` (JSON) and `/api/waitlist?format=csv` with the admin token.
 
 ## Tracking where people came from
 
-Share links with `?ref=reddit`, `?ref=tiktok` and so on. The tag is saved with each signup.
+Share links with `?ref=reddit`, `?ref=tiktok` and so on.

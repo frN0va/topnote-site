@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TopNote beta waitlist</title>
-<meta name="claude:search" content="A waitlist page for TopNote, an iPhone app that picks your outfit and fragrance each morning. Visitors read what the app does, watch a short looping demo and screenshots of the app, and join the beta with their email and two optional questions. Warm linen and cognac colors with a serif headline, like an app landing page or product launch page.">
-<meta name="description" content="TopNote picks your outfit and fragrance each morning from the weather, your calendar and who you'll see. Join the iPhone beta.">
-<meta property="og:title" content="TopNote: your outfit and scent, picked each morning">
-<meta property="og:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. Join the iPhone beta.">
+<title>TopNote: your outfit and scent, picked every morning</title>
+<meta name="claude:search" content="The home page for TopNote, an iPhone app that picks your outfit and fragrance each morning from the weather, your calendar and who you'll see. Visitors watch a short demo, read how it works and what it learns, see the privacy promise, the one-time price after a free trial, and a FAQ. Warm linen and cognac colors with a serif headline, like an indie app's launch site.">
+<meta name="description" content="TopNote picks your outfit and fragrance every morning from your own closet and shelf, using the weather, your calendar and who you'll see. No account, and your closet stays on your iPhone. Free for 14 days.">
+<!-- Smart App Banner: once the app is on the App Store, uncomment this and put in its App Store ID (the number after "id" in its link).
+<meta name="apple-itunes-app" content="app-id=0000000000">
+-->
+<meta property="og:title" content="TopNote: your outfit and scent, picked every morning">
+<meta property="og:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. For iPhone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gettopnote.app/">
 <meta property="og:site_name" content="TopNote">
@@ -16,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TopNote: your outfit and scent, picked every morning. The Today screen shows a pick of a dark green knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TopNote: your outfit and scent, picked each morning">
-<meta name="twitter:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. Join the iPhone beta.">
+<meta name="twitter:title" content="TopNote: your outfit and scent, picked every morning">
+<meta name="twitter:description" content="Picks from your own closet and shelf, using the weather, your calendar and who you'll see. For iPhone.">
 <meta name="twitter:image" content="https://gettopnote.app/images/share.jpg">
 <meta name="twitter:image:alt" content="TopNote: your outfit and scent, picked every morning.">
 <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
@@ -28,222 +31,388 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"TopNote","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","description":"TopNote picks your outfit and fragrance every morning from your own closet and shelf, using the weather, your calendar and who you'll see.","url":"https://gettopnote.app/","image":"https://gettopnote.app/images/share.jpg","author":{"@type":"Person","name":"Owen Perry"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F7F3EE,#1C1714);--el:light-dark(#EDE5DA,#2A231E);--sel:light-dark(#E3D8CA,#382F28);--card:light-dark(#FFFFFF,#2A231E);--ink:light-dark(#2B211C,#F3ECE4);--soft:light-dark(#6A5C51,#A89A8E);--acc:light-dark(#A0552A,#D98A4E);--on:light-dark(#FFFFFF,#1C1714);--line:light-dark(#D9CFC2,#4A3F37);--deep:#2B211C;--serif:ui-serif,"New York",Newsreader,Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,Inter,"Segoe UI",sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:var(--acc)}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin-inline:auto}
-.phone{background:#120e0b;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(43,33,28,.45),0 0 0 1px rgba(0,0,0,.08)}
-.phone img,.phone video{border-radius:34px;width:100%;height:auto;display:block;background:#F7F4EF}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(44px,6.4vw,76px);letter-spacing:-.015em}
+.hero .lead{font-size:clamp(18px,1.7vw,20px);color:var(--soft);max-width:31em;margin:22px 0 30px}
+.hero .shot{max-width:340px;justify-self:center;width:100%}
+.hero .get{margin-bottom:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .shot{max-width:290px}}
+
+/* How it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:40px 0 0;padding:0}
+.steps li{list-style:none;border-top:2px solid var(--acc);padding-top:18px}
+.steps b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin-bottom:8px}
+.steps p{color:var(--soft);margin:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* Feature rows: text beside a real screenshot or a small illustration */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.feat + .feat{margin-top:clamp(64px,9vw,120px)}
+.feat.flip .txt{order:2}
+.feat .pic{justify-self:center;width:100%;max-width:330px;display:grid;justify-items:center}
+.feat .pic .phone{width:100%}
+.feat .h2{font-size:clamp(30px,3.6vw,44px)}
+.feat ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.feat li{padding-left:22px;position:relative;color:var(--soft)}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.feat li b{color:var(--ink);font-weight:600}
+.dark .feat li{color:var(--deepsoft)}.dark .feat li b{color:#F3ECE4}
+.dark .feat li::before{background:#D98A4E}
+.dark .phone{background:#0d0a08;box-shadow:0 0 0 1px #4A3F37}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.feat .pic{max-width:300px}}
+
+/* Small illustrated cards (always light, like the app's own cards) */
+.ill{width:100%;max-width:380px;display:grid;gap:12px;color:#2B211C}
+.grp,.scent{display:flex;align-items:center;gap:14px;background:#FFFFFF;border-radius:20px;padding:14px 16px;box-shadow:0 20px 40px -28px rgba(0,0,0,.6)}
+.grp i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 15px/1 -apple-system,system-ui,Inter,sans-serif;font-style:normal}
+.grp b,.scent b{display:block;font-weight:600}
+.grp span,.scent span{font-size:14px;color:#6A5C51}
+.grp em{margin-left:auto;font-style:normal;font-size:13px;color:#6A5C51;text-align:right}
+.scent .drop{flex:none;width:18px;height:24px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+.scent.main{padding:20px;align-items:flex-start;flex-direction:column;gap:8px}
+.scent.main small{font-size:13px;font-weight:600;color:#6A5C51}
+.scent.main .row{display:flex;align-items:center;gap:12px}
+.scent.main b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.why{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #E6DDD2;padding-top:12px;margin-top:4px;font-size:15px;width:100%}
+.why::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;background:#E6EDE3 center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.6 2.6L9 1' fill='none' stroke='%236F8A6A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0;justify-self:start}
+.dark .note{color:var(--deepsoft)}
+
+/* Month illustration (History) */
+.month{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px}
+.month h3{font-size:28px;margin-bottom:4px}
+.month .big{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.month .big span{font-family:var(--serif);font-size:48px;line-height:1}
+.month .big small{color:var(--soft);font-size:14px;line-height:1.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .d{aspect-ratio:3/4;border-radius:10px;background:var(--el);display:grid;align-content:center;gap:4px;padding:6px 7px;position:relative}
+.cal .d s{display:block;height:7px;border-radius:4px;text-decoration:none}
+.cal .d u{position:absolute;right:5px;top:5px;width:6px;height:8px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;text-decoration:none}
+.cal .d.x{background:transparent;border:1px dashed var(--line)}
+.cal .h{font-size:12px;color:var(--soft);text-align:center;font-weight:600}
+
+/* Privacy */
+.priv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px}
+.priv .col{border-top:1px solid #4A3F37;padding-top:20px}
+.priv h3{font-size:clamp(22px,2.2vw,26px);margin-bottom:12px;color:#F3ECE4}
+.priv ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--deepsoft)}
+.priv li b{color:#F3ECE4;font-weight:600}
+@media(max-width:760px){.priv{grid-template-columns:minmax(0,1fr)}}
+
+/* Pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.price .card{display:grid;gap:20px}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tier{background:var(--el);border-radius:18px;padding:18px}
+.tier small{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.tier strong{display:inline-block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,46px);line-height:1.05;margin:6px 0 4px}
+.tier span{display:block;font-size:14px;color:var(--soft)}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.price li{display:flex;gap:12px;align-items:flex-start}
+.price li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--sage) 22%,transparent) center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.6 2.6L9 1' fill='none' stroke='%236F8A6A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tiers{grid-template-columns:minmax(0,1fr)}}
+
+/* Reviews (hidden until there are real ones) */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:32px}
+.quotes figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.quotes blockquote{margin:0 0 12px;font-family:var(--serif);font-size:21px;line-height:1.3}
+.quotes figcaption{font-size:14px;color:var(--soft)}
+
+/* FAQ layout */
+.faqwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.faqwrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Closing */
+.end{text-align:center;display:grid;justify-items:center;gap:22px}
+.end h2{font-size:clamp(36px,5vw,60px);max-width:14em}
+.end .stack{display:grid;gap:7px;width:120px;margin-bottom:6px}
+.end .stack i{display:block;height:14px;border-radius:8px}
+.end .get{justify-content:center}
 </style>
 </head>
 <body>
 
-<style>
-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:8px}
-header .by{font-size:14px;color:var(--soft)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center;padding-top:clamp(28px,5vw,56px)}
-.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:20px 0 28px}
-.hero .shot{max-width:330px;justify-self:center;width:100%}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .shot{max-width:280px}}
-</style>
-<div class="band" style="padding-bottom:clamp(40px,6vw,88px)">
-<div class="wrap">
-<header>
+<header class="top">
+<nav aria-label="Main">
 <a class="brand" href="#top" id="top"><img src="images/icon-64.png" alt="" width="32" height="32">TopNote</a>
-<span class="by">iPhone beta</span>
+<a class="l" href="#how">How it works</a>
+<a class="l" href="#privacy">Privacy</a>
+<a class="l" href="#pricing">Pricing</a>
+<a class="l" href="#faq">FAQ</a>
+<a class="l" href="support.html">Support</a>
+<a class="pill" href="#get" data-store>Get TopNote</a>
+</nav>
 </header>
 
-<section class="hero">
+<main>
+<div class="band" style="padding-top:0">
+<section class="wrap hero" aria-labelledby="h1">
 <div>
-<h1>Your outfit and scent, picked every morning.</h1>
+<h1 id="h1">Your outfit and scent, picked every morning.</h1>
 <p class="lead">TopNote looks at the weather, your calendar and who you’ll see today, then picks from your own closet and shelf. It notices what you actually wear and gets better at you as it goes.</p>
-
-<style>
-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);display:grid;gap:18px;max-width:560px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-label.big{font-weight:600;font-size:15px}
-input[type=email]{flex:1 1 220px;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
-input[type=email]:focus-visible,button:focus-visible,.pick input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
-button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:14px 22px;min-height:50px;background:var(--acc);color:var(--on);cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-legend{font-size:14px;font-weight:600;color:var(--soft);padding:0;margin-bottom:8px}
-.pick{position:relative}
-.pick input{position:absolute;opacity:0;inset:0;margin:0}
-.pick span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--el);color:var(--soft);font-weight:600;font-size:14px;cursor:pointer}
-.pick input:checked+span{background:var(--ink);color:var(--bg)}
-.note{font-size:14px;color:var(--soft);margin:0}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.done{display:none;gap:6px}
-.ask{display:grid;gap:18px}
-form.sent .ask{display:none}form.sent .done{display:grid}
-@media(max-width:480px){#go{width:100%}}
-.done strong{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
-.err{color:light-dark(#A63A2A,#EE8A78);font-size:14px;margin:0;min-height:0}
-</style>
-<form id="join" novalidate>
-<div class="ask">
-<div style="display:grid;gap:8px">
-<label class="big" for="email">Join the beta</label>
-<div class="row">
-<input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-<button id="go" type="submit">Join the waitlist</button>
+<div class="get" id="get">
+<span class="soon" data-get data-tbd="App Store link and Apple’s badge">Coming soon to the App Store</span>
 </div>
-<p class="err" id="err" role="alert"></p>
-</div>
-<fieldset>
-<legend>How many fragrances do you own? <span style="font-weight:400">Optional</span></legend>
-<div class="row" id="fr"></div>
-</fieldset>
-<fieldset>
-<legend>Do you dress differently depending on who you’ll see? <span style="font-weight:400">Optional</span></legend>
-<div class="row" id="gr"></div>
-</fieldset>
-<div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
-<p class="note">Testers get a TestFlight invite first. Your email is only used for TopNote. <a href="privacy.html">Privacy</a></p>
-</div>
-<div class="done" aria-live="polite">
-<strong>You’re on the list.</strong>
-<p class="note" id="doneNote">You’ll get an email when the beta opens. Thanks for helping shape it.</p>
-</div>
-</form>
+<p class="offer"><b>Free for 14 days</b>, then <span data-tbd="Final price">$7.99</span> once. No subscription, no account. TopNote for iPhone.</p>
 </div>
 <div class="shot"><div class="phone"><video id="demo" autoplay muted loop playsinline preload="metadata" poster="images/today.jpg" width="390" height="844" aria-label="A short demo of TopNote's Today screen. The morning pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais, because Book club last saw the stone pants 5 days ago. Swiping shows two other picks, then tapping Wearing this logs the outfit."><source src="images/demo.webm" type="video/webm"><source src="images/demo.mp4" type="video/mp4"><img src="images/today.jpg" alt="TopNote's Today screen: 49° and dry, seeing Book club and two others. Today's pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Tom Ford Plum Japonais, with the reason: Book club last saw the stone pants 5 days ago." width="390" height="844"></video></div></div>
-<script>
-{
-  // Respect reduced motion: show the still poster and don't play.
-  const v = document.getElementById('demo');
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => { if (rm.matches) { v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0; } else { v.play().catch(() => {}); } };
-  apply(); rm.addEventListener('change', apply);
-}
-</script>
 </section>
 </div>
-</div>
 
-<style>
-.dark{background:var(--deep);color:#F3ECE4}
-.dark h2{font-size:clamp(32px,4vw,48px);max-width:16em}
-.dark .sub{color:#C9BAAD;max-width:38em;margin:14px 0 40px;font-size:17px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.trio figure{margin:0;display:grid;gap:18px;align-content:start}
-.trio figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin-bottom:6px;color:#F3ECE4}
-.trio figcaption{color:#C9BAAD;font-size:16px}
-.trio .phone{background:#0d0a08;box-shadow:0 0 0 1px #4A3F37}
-@media(max-width:820px){.trio{grid-template-columns:minmax(0,1fr)}.trio figure{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;gap:20px}.trio .phone{border-radius:28px;padding:6px}.trio .phone img{border-radius:22px}}
-</style>
-<section class="band dark">
+<section class="band" id="how" style="padding-top:0" aria-labelledby="how-h">
 <div class="wrap">
-<h2>It knows the weather, your week and your closet.</h2>
-<p class="sub">Add your clothes and bottles once. Each morning TopNote puts together three outfits with a scent, and tells you why it picked each one.</p>
-<div class="trio">
-<figure><div class="phone"><img src="images/logged.jpg" alt="The Logged screen: the outfit stacked in its colors, this week's mornings and how well TopNote knows you" loading="lazy" width="390" height="844"></div><figcaption><b>One tap in the morning</b>Dressed for the coldest hour, dry if it rains, fresh for who you’ll see. Tap “Wearing this” and the day is logged.</figcaption></figure>
-<figure><div class="phone"><img src="images/wardrobe.jpg" alt="Wardrobe list of tops with warmth bars and colors" loading="lazy" width="390" height="844"></div><figcaption><b>Your closet, kept straight</b>Warmth, color and dress level for every piece, and laundry that takes itself out of your picks.</figcaption></figure>
-<figure><div class="phone"><img src="images/taste.jpg" alt="Your taste screen showing what TopNote has picked up" loading="lazy" width="390" height="844"></div><figcaption><b>It learns you</b>Every morning you log teaches it what you reach for, how warm you run and how you dress for each group.</figcaption></figure>
+<p class="kicker">How it works</p>
+<h2 class="h2" id="how-h">Set it up once. Then it’s one tap a morning.</h2>
+<ol class="steps">
+<li><b>Add what you own</b><p>Tap your pieces and colors onto a rail, and find your bottles by name. No photos needed, and about ten pieces is enough to start.</p></li>
+<li><b>It reads your day</b><p>The weather for the hours you’re out, your calendar, and the groups you’ll see, like a weekly class or your book club.</p></li>
+<li><b>Wear it, and it learns</b><p>Tap “Wearing this,” or log what you wore instead. Every morning teaches it what you reach for.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band dark" id="features" aria-label="What TopNote does">
+<div class="wrap">
+<div class="feat">
+<div class="txt">
+<p class="kicker">Today</p>
+<h2 class="h2">One pick, with a reason you can check.</h2>
+<p class="sub">Each morning TopNote puts together three outfits, each with a scent, and leads with the best one. It tells you why in one plain sentence.</p>
+<ul>
+<li><b>Dressed for the whole day.</b> It plans for the hours you’re out, so a cold morning and a warm afternoon get a layer you can take off.</li>
+<li><b>Ready for rain.</b> On a wet day it skips light pants and shoes that don’t like rain.</li>
+<li><b>Two more to swipe to.</b> Each one is a real alternative, and you can swap any piece or the scent.</li>
+</ul>
+</div>
+<div class="pic"><div class="phone"><img src="images/today.jpg" alt="Today's pick: dark green chunky knit, stone pants, tan Nikes, rain jacket and Tom Ford Plum Japonais. Book club last saw the stone pants 5 days ago." width="390" height="844" loading="lazy"></div></div>
+</div>
+
+<div class="feat flip">
+<div class="txt">
+<p class="kicker">Groups</p>
+<h2 class="h2">It knows who’s already seen that sweater.</h2>
+<p class="sub">TopNote finds the groups you see from your calendar’s repeating events, so you never tag anyone by hand. Then it keeps track of what each group has seen.</p>
+<ul>
+<li><b>Standout pieces wait their turn.</b> A sweater people remember waits two weeks before the same group sees it again. A plain tee repeats freely.</li>
+<li><b>Dressed for the room.</b> It learns how you dress around each group, casual for one and sharper for another.</li>
+<li><b>Your calendar stays on your phone.</b> Events are read on the iPhone and never sent anywhere.</li>
+</ul>
+</div>
+<div class="pic">
+<div class="ill" aria-label="Example groups">
+<div class="grp"><i style="background:var(--plum)">BC</i><div><b>Book club</b><span>Sundays</span></div><em>Saw the stone pants<br>5 days ago</em></div>
+<div class="grp"><i style="background:var(--slate)">WK</i><div><b>Work</b><span>Monday to Friday</span></div><em>Hasn’t seen the<br>green knit</em></div>
+<div class="grp"><i style="background:var(--sage)">CL</i><div><b>Climbing</b><span>Thursdays</span></div><em>Saw the navy crewneck<br>last week</em></div>
+</div>
+<p class="note">Example groups.</p>
+</div>
+</div>
+
+<div class="feat">
+<div class="txt">
+<p class="kicker">Scents</p>
+<h2 class="h2">The right bottle for the weather and the outfit.</h2>
+<p class="sub">Search for a fragrance by name and TopNote fills in its notes and the temperatures it suits. You can adjust anything before you save.</p>
+<ul>
+<li><b>Matched to the day.</b> Fresh and citrus scents for warm, casual days; woody and spicy ones for cold days and darker, dressier outfits.</li>
+<li><b>Never the same twice running.</b> It won’t pick yesterday’s scent, and each group gets a rest from the same bottle too.</li>
+<li><b>A bottle the search can’t find</b> is easy to add by hand.</li>
+</ul>
+</div>
+<div class="pic">
+<div class="ill" aria-label="Example scent pick">
+<div class="scent main"><small>Today’s scent</small><div class="row"><span class="drop" style="background:var(--plum)"></span><b>Tom Ford Plum Japonais</b></div><div class="why">A cool, dry day and a dark knit. It hasn’t been worn this week.</div></div>
+<div class="scent"><span class="drop" style="background:var(--slate)"></span><div><b>Lattafa Liam Grey</b><span>With the second outfit</span></div></div>
+</div>
+<p class="note">Example pick.</p>
+</div>
+</div>
+
+<div class="feat flip">
+<div class="txt">
+<p class="kicker">Wardrobe</p>
+<h2 class="h2">Your closet, kept straight.</h2>
+<p class="sub">Every piece has its warmth, color and dress level, drawn in its own color. Clothes and scents sit side by side.</p>
+<ul>
+<li><b>Laundry that sorts itself.</b> Set how many wears each piece gets, and it stays out of your picks until you tap Laundry done.</li>
+<li><b>Colors you like together.</b> Swipe through pairings once, and picks follow your taste.</li>
+</ul>
+</div>
+<div class="pic"><div class="phone"><img src="images/wardrobe.jpg" alt="Wardrobe list of tops with warmth bars and colors, and a laundry card" width="390" height="844" loading="lazy"></div></div>
 </div>
 </div>
 </section>
 
-<style>
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
-.facts div{border-top:2px solid var(--acc);padding-top:16px}
-.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;margin-bottom:8px}
-.facts p{margin:0;color:var(--soft)}
-@media(max-width:720px){.facts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band">
-<div class="wrap facts">
-<div><b>14 days free</b><p>Try all of it for two weeks, long enough for TopNote to learn you. Then one small price, once. No subscription.</p></div>
-<div><b>No account</b><p>There’s nothing to sign up for in the app. Your closet and history stay on your iPhone.</p></div>
-<div><b>Your own things</b><p>Picks come only from the clothes and bottles you add, so every suggestion is something you can wear today.</p></div>
+<section class="band" aria-labelledby="learn-h">
+<div class="wrap">
+<div class="feat">
+<div class="txt">
+<p class="kicker">It learns you</p>
+<h2 class="h2" id="learn-h">The more mornings you log, the better it knows you.</h2>
+<p class="sub">TopNote learns from what you actually wear, not from a quiz. It learns your taste, but it never learns to ignore the rain or the laundry.</p>
+<ul>
+<li><b>How warm you run.</b> Tell it how yesterday felt, and it dresses you a little warmer or cooler.</li>
+<li><b>What you reach for</b> and what you pass on, plus the pairings you keep choosing.</li>
+<li><b>No ruts.</b> It steers away from near-copies of last week’s outfits, so you don’t end up in the same five.</li>
+<li><b>Nothing hidden.</b> Your taste shows everything it has picked up, and you can turn learning off or reset it.</li>
+</ul>
+</div>
+<div class="pic"><div class="phone"><img src="images/taste.jpg" alt="Your taste screen: TopNote knows you, with what it has picked up, such as running cold, reaching for the rust sweater, Tom Ford Plum Japonais as a favorite and keeping it casual around Book club" width="390" height="844" loading="lazy"></div></div>
+</div>
+
+<div class="feat flip">
+<div class="txt">
+<p class="kicker">History</p>
+<h2 class="h2">A month of outfits you can see at a glance.</h2>
+<p class="sub">History draws each day as the colors you wore and the scent you chose, with the share of first picks you wore as the big number. Tap a day to see or fix it, and share the month as an image.</p>
+<ul>
+<li><b>A forgiving week.</b> “5 of 7 this week” instead of a streak that snaps. Days you stay in don’t count against you.</li>
+<li><b>No points, badges or nagging.</b></li>
+</ul>
+</div>
+<div class="pic">
+<div class="month" aria-label="Illustration of the History month view">
+<h3>December</h3>
+<div class="big"><span>77%</span><small>of first picks<br>worn as shown</small></div>
+<div class="cal" id="cal"></div>
+</div>
+<p class="note">Illustration with made-up days.</p>
+</div>
+</div>
 </div>
 </section>
 
-<style>
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:24px}
-footer a{color:var(--soft)}
-</style>
-<div class="band" style="padding-top:0">
-<footer class="wrap">
-<span>Made by <a href="https://n0va.tech">Owen Perry</a> · <a href="privacy.html">Privacy</a></span>
-<a href="#top" id="toTop">Back to the waitlist</a>
+<section class="band dark" id="privacy" aria-labelledby="priv-h">
+<div class="wrap">
+<p class="kicker">Privacy</p>
+<h2 class="h2" id="priv-h">Your closet stays on your iPhone.</h2>
+<p class="sub">There’s no account and no TopNote server for the app. I can’t see your wardrobe, your groups or what you wore.</p>
+<div class="priv">
+<div class="col">
+<h3>Stays on your phone</h3>
+<ul>
+<li><b>Your clothes, bottles, groups and history,</b> in the app’s own storage.</li>
+<li><b>Your calendar.</b> Events are read on the iPhone to find your groups.</li>
+<li><b>The morning reminder,</b> which is scheduled on the phone. No server sends it.</li>
+<li><b>Your backups:</b> your iCloud or computer backup, or a backup file you save.</li>
+</ul>
+</div>
+<div class="col">
+<h3>The only things that leave it</h3>
+<ul>
+<li><b>Your approximate location</b>, or a city you pick, goes to Open-Meteo for the forecast.</li>
+<li><b>Bottle searches</b> go to Scento, a fragrance database, to find the notes.</li>
+<li><b>The unlock</b> is handled by Apple, so I never see payment details.</li>
+</ul>
+<p style="margin:18px 0 0"><a href="privacy.html">Read the full privacy page</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pricing" aria-labelledby="price-h">
+<div class="wrap price">
+<div>
+<p class="kicker">Pricing</p>
+<h2 class="h2" id="price-h">Try all of it for two weeks. Then pay once.</h2>
+<p class="sub">Fourteen days is long enough to learn the app, and for the app to learn you. After that, one small price unlocks it for good.</p>
+</div>
+<div class="card">
+<div class="tiers">
+<div class="tier"><small>First 14 days</small><strong>Free</strong><span>Everything, from day one</span></div>
+<div class="tier"><small>Then</small><strong data-tbd="Final price">$7.99</strong><span>Once, to keep it for good</span></div>
+</div>
+<ul>
+<li>No subscription and no account.</li>
+<li>The unlock belongs to your Apple ID, and Restore Purchases brings it back on a new phone.</li>
+<li><span data-tbd="Confirm what pauses when the trial ends">If you don’t unlock, your wardrobe, history, groups and backups keep working. Morning picks and learning pause until you do.</span></li>
+</ul>
+<div class="get"><span class="soon" data-get data-tbd="App Store link and Apple’s badge">Coming soon to the App Store</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="reviews" hidden aria-labelledby="rev-h" style="padding-top:0">
+<div class="wrap">
+<p class="kicker">What people say</p>
+<h2 class="h2" id="rev-h">From people who use it.</h2>
+<div class="quotes"></div>
+</div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0" aria-labelledby="faq-h">
+<div class="wrap faqwrap">
+<div>
+<p class="kicker">Questions</p>
+<h2 class="h2" id="faq-h">Good to know.</h2>
+<p class="sub">Something else? Email <a href="mailto:operry306@gmail.com">operry306@gmail.com</a> or see <a href="support.html">Support</a>.</p>
+</div>
+<div class="faq">
+<details><summary>Which phones does it work on?</summary><div class="a"><p>TopNote is for iPhone and needs <span data-tbd="Minimum iOS version">iOS 17 or later</span>. There’s no Android version yet.</p></div></details>
+<details><summary>Do I have to photograph my clothes?</summary><div class="a"><p>No. A piece is a name, a color and a few quick settings like warmth and how dressy it is. TopNote draws each piece in its own color.</p></div></details>
+<details><summary>How long does setup take?</summary><div class="a"><p>A few minutes. You tap pieces and colors onto a rail and search for your bottles. You can start with about ten pieces and a few bottles and add the rest later. To look around first, load the sample wardrobe.</p></div></details>
+<details><summary>What if my fragrance isn’t in the search?</summary><div class="a"><p>Add it by hand with its family and the temperatures it suits. The search covers popular bottles, and some smaller houses are missing.</p></div></details>
+<details><summary>Does it need my calendar?</summary><div class="a"><p>No, but it’s how TopNote knows who you’ll see. If you allow it, events are read on your iPhone and never leave it. Without it, you can add groups and their days by hand.</p></div></details>
+<details><summary>Do I have to log every day?</summary><div class="a"><p>No. A day you skip is simply skipped. It doesn’t count as a no, and there’s no streak to lose.</p></div></details>
+<details><summary>Is it a subscription?</summary><div class="a"><p>No. It’s free for 14 days, then a one-time unlock of <span data-tbd="Final price">$7.99</span>. Apple handles the payment.</p></div></details>
+<details><summary>What happens when the trial ends?</summary><div class="a"><p data-tbd="Confirm what pauses when the trial ends">Your wardrobe, history, groups and backups keep working. Morning picks, the scent pick, learning and the morning reminder pause until you unlock.</p></div></details>
+<details><summary>How do I move to a new phone?</summary><div class="a"><p>Your closet comes along in your iCloud or computer backup, or you can save a backup file from Settings and restore it on the new phone. Tap Restore Purchases there to bring back the unlock.</p></div></details>
+<details><summary>Where does the weather come from?</summary><div class="a"><p>From Open-Meteo, using your approximate location or a city you choose.</p></div></details>
+<details><summary>Who makes TopNote?</summary><div class="a"><p>Me, Owen Perry. It’s a one-person app, and I read every email.</p></div></details>
+</div>
+</div>
+</section>
+
+<section class="band dark" aria-labelledby="end-h">
+<div class="wrap end">
+<div class="stack" aria-hidden="true"><i style="background:#3E5E40;margin-inline:10px"></i><i style="background:#D3CAB6;margin-inline:6px"></i><i style="background:#C4A47A;margin-inline:3px"></i><i style="background:#8B8B86"></i></div>
+<h2 id="end-h">Tomorrow morning, let TopNote pick.</h2>
+<div class="get"><span class="soon" data-get data-tbd="App Store link and Apple’s badge">Coming soon to the App Store</span></div>
+<p class="soft" style="margin:0">Free for 14 days, then <span data-tbd="Final price">$7.99</span> once.</p>
+</div>
+</section>
+</main>
+
+<footer class="site">
+<div class="wrap">
+<div class="about">
+<a class="brand" href="#top"><img src="images/icon-64.png" alt="" width="32" height="32">TopNote</a>
+<p style="margin:12px 0 0;max-width:26em">Your outfit and scent, picked every morning. Made by <a href="https://n0va.tech">Owen Perry</a>.</p>
+</div>
+<div><h3>TopNote</h3><ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h3>Help</h3><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="press.html">Press kit</a></li><li><a href="mailto:operry306@gmail.com">Email me</a></li></ul></div>
+<p class="legal">Weather by Open-Meteo. Fragrance data by Scento. Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. TopNote isn’t made or endorsed by Apple.</p>
+</div>
 </footer>
-</div>
 
 <script>
 {
-  const API = 'https://jmu-football-tracker-188fd6dfae1f.herokuapp.com/api/waitlist';
-  // Only the real site sends signups; anywhere else (a preview) pretends, so nothing junk lands on the list.
-  const LIVE = /^(www\.)?gettopnote\.app$/.test(location.hostname);
-  const chips = (el, name, opts) => {
-    el.innerHTML = opts.map(([v, l]) => `<label class="pick"><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('');
-    // Tapping a chosen chip again clears it, since both questions are optional.
-    el.addEventListener('click', (e) => {
-      const input = e.target.closest('.pick')?.querySelector('input');
-      if (!input) return;
-      if (input.dataset.on === '1') { e.preventDefault(); input.checked = false; input.dataset.on = ''; }
-      else { el.querySelectorAll('input').forEach((i) => (i.dataset.on = '')); input.dataset.on = '1'; }
-    });
-  };
-  chips(document.getElementById('fr'), 'fragrances', [['0', 'None yet'], ['1-3', '1–3'], ['4-10', '4–10'], ['10+', 'More than 10']]);
-  chips(document.getElementById('gr'), 'groups', [['yes', 'Yes'], ['sometimes', 'Sometimes'], ['no', 'Not really']]);
-
-  const params = new URLSearchParams(location.search);
-  const ref = params.get('ref') || params.get('utm_source') || document.referrer || '';
-  const form = document.getElementById('join');
-  const email = document.getElementById('email');
-  const err = document.getElementById('err');
-  const go = document.getElementById('go');
-  const ok = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    err.textContent = '';
-    const value = email.value.trim();
-    if (!ok.test(value)) { err.textContent = 'That email doesn’t look right.'; email.focus(); return; }
-    const data = new FormData(form);
-    const body = {
-      email: value,
-      fragrances: data.get('fragrances') || '',
-      groups: data.get('groups') || '',
-      company: data.get('company') || '',
-      ref,
-    };
-    go.disabled = true;
-    go.textContent = 'Joining…';
-    try {
-      if (LIVE) {
-        const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (!res.ok) {
-          const msg = (await res.json().catch(() => ({}))).message;
-          throw new Error(msg || 'Couldn’t join just now. Try again in a minute.');
-        }
-      } else {
-        document.getElementById('doneNote').textContent = 'Preview only: nothing was sent. On gettopnote.app this joins the real list.';
-      }
-      form.classList.add('sent');
-    } catch (ex) {
-      err.textContent = ex.message === 'Failed to fetch' ? 'Couldn’t reach the server. Check your connection and try again.' : ex.message;
-    } finally {
-      go.disabled = false;
-      go.textContent = 'Join the waitlist';
-    }
-  });
-  document.getElementById('toTop').addEventListener('click', () => setTimeout(() => email.focus({ preventScroll: true }), 400));
+  // History illustration: a made-up month drawn as top and bottom colors, with a scent drop.
+  const C = { green:'#3E5E40', brown:'#6E4430', navy:'#23314F', black:'#1E1E1E', rust:'#A0552A', stone:'#D3CAB6', tan:'#C4A47A', gray:'#8B8B86', denim:'#4A6382' };
+  const S = ['#C49A3A', '#7E5A78', '#6F8A6A', '#B7787A'];
+  const tops = ['green','navy','brown','black','rust','navy','green','black','brown'];
+  const bottoms = ['stone','denim','gray','tan','stone','denim','gray'];
+  const cal = document.getElementById('cal');
+  const head = ['S','M','T','W','T','F','S'].map((d) => `<div class="h">${d}</div>`).join('');
+  const lead = 2, days = 31, stayed = new Set([6, 14, 21]), today = 24;
+  let cells = '<div></div>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    if (d > today) { cells += '<div class="d x"></div>'; continue; }
+    if (stayed.has(d)) { cells += '<div class="d"></div>'; continue; }
+    const t = C[tops[(d * 7) % tops.length]], b = C[bottoms[(d * 5) % bottoms.length]], s = S[(d * 3) % S.length];
+    cells += `<div class="d"><u style="background:${s}"></u><s style="background:${t}"></s><s style="background:${b}"></s></div>`;
+  }
+  cal.innerHTML = head + cells;
 }
 </script>
+<script src="site.js"></script>
 <script src="https://n0va.tech/stats.js" data-site="topnote" defer></script>
 </body>
 </html>

@@ -1,0 +1,90 @@
+/* TopNote site: shared look for the launch pages (index, support, press, 404).
+   privacy.html and admin.html keep their own inline styles. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EE,#1C1714);--el:light-dark(#EDE5DA,#2A231E);--card:light-dark(#FFFFFF,#2A231E);--ink:light-dark(#2B211C,#F3ECE4);--soft:light-dark(#6A5C51,#A89A8E);--acc:light-dark(#A0552A,#D98A4E);--on:light-dark(#FFFFFF,#1C1714);--line:light-dark(#D9CFC2,#4A3F37);--deep:#2B211C;--deepsoft:#C9BAAD;--serif:ui-serif,"New York",Newsreader,Georgia,serif;
+--sage:#6F8A6A;--plum:#7E5A78;--mustard:#C49A3A;--slate:#5E7186;--rose:#B7787A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,Inter,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--acc)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.narrow{max-width:760px;margin-inline:auto}
+.soft{color:var(--soft)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;padding-inline:max(5vw,16px)}
+.top.scrolled{border-bottom-color:var(--line)}
+.top nav{max-width:1180px;margin-inline:auto;display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:8px}
+.top nav a.l{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding-block:10px}
+.top nav a.l:hover,.top nav a.l[aria-current]{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:720px){.top nav a.l{display:none}}
+
+/* Store button. The real badge is Apple's own artwork (images/app-store-badge.svg), never redrawn. */
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.get .badge img{height:48px;width:auto}
+.soon{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:14px;background:var(--acc);color:var(--on);font-weight:700}
+.offer{font-size:15px;color:var(--soft);margin:0}
+.offer b{color:var(--ink);font-weight:600}
+
+/* Phone frame around real screenshots */
+.phone{background:#120e0b;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(43,33,28,.45),0 0 0 1px rgba(0,0,0,.08)}
+.phone img,.phone video{border-radius:34px;width:100%;height:auto;background:#F7F4EF}
+
+/* Headings in sections */
+.kicker{font-size:15px;font-weight:600;color:var(--acc);margin:0 0 12px}
+.h2{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:36em;margin:16px 0 0}
+
+/* Dark band */
+.dark{background:var(--deep);color:#F3ECE4}
+.dark .sub,.dark .soft{color:var(--deepsoft)}
+.dark .kicker{color:#D98A4E}
+.dark a{color:#E9A673}
+
+/* Footer */
+footer.site{border-top:1px solid var(--line);padding:32px max(5vw,16px) 40px;font-size:14px;color:var(--soft)}
+footer.site .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px 40px}
+footer.site h3{font:600 14px/1.4 -apple-system,system-ui,Inter,sans-serif;color:var(--ink);margin:0 0 10px}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{color:var(--soft)}
+footer.site a:hover{color:var(--ink)}
+footer.site .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px;line-height:1.6}
+@media(max-width:640px){footer.site .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer.site .about{grid-column:1/-1}}
+
+/* Text pages (support, press) */
+.page h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.01em}
+.page .lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:18px 0 0;max-width:36em}
+.page section{border-top:1px solid var(--line);padding-top:28px;margin-top:44px}
+.page section h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:14px}
+.page h3{font:600 17px/1.4 -apple-system,system-ui,Inter,sans-serif;margin:22px 0 6px}
+.page ul,.page ol{padding-left:22px;margin:0 0 12px}
+.page li{margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px)}
+
+/* FAQ */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:600;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg) translateX(-3px)}
+.faq .a{padding:0 2px 22px;color:var(--soft);max-width:44em}
+.faq .a p:last-child{margin:0}
+
+/* Placeholders: anything marked data-tbd still needs a real value before launch.
+   On previews (any address but gettopnote.app, or ?preview) they get a dashed outline and a list at the top. */
+.preview [data-tbd]{outline:2px dashed #C49A3A;outline-offset:3px;border-radius:6px}
+#tbdbar{position:sticky;top:0;z-index:30;background:#C49A3A;color:#1C1714;font-size:14px;line-height:1.45;padding:10px max(5vw,16px)}
+#tbdbar b{font-weight:700}
+#tbdbar ul{margin:4px 0 0;padding-left:18px}
+#tbdbar button{font:inherit;font-weight:600;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.preview .top{top:var(--barh,0px)}
