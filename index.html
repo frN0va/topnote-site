@@ -21,7 +21,7 @@
 @font-face{font-family:Syne;font-weight:600;font-display:swap;src:url(fonts/syne-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(fonts/syne-latin-700-normal.woff2) format("woff2")}
 /* Forest, cream and the app's own fragrance-family colors: citrus, fresh (mint), oud (lavender/plum). */
-:root{color-scheme:light dark;--forest:#1D4634;--forest2:#163A2A;--cream:#FBF4E4;--paper:light-dark(#FBF4E4,#111A15);--card:light-dark(#FFFDF7,#1A261F);--ink:light-dark(#18231C,#F4EEDF);--soft:light-dark(#4F5C53,#AFBAAF);--line:light-dark(#E6DCC6,#2C3A31);--citrus:#F3C94A;--citrusInk:#2B2205;--mint:#A9D5C4;--mintDeep:#2E6B57;--lav:#D8C8F0;--plum:#3E2A5C;--plum2:#2F1F48;--display:Syne,"Avenir Next",system-ui,sans-serif}
+:root{color-scheme:light dark;--forest:#1D4634;--forest2:#163A2A;--cream:#FBF4E4;--paper:light-dark(#FBF4E4,#111A15);--card:light-dark(#FFFDF7,#1A261F);--ink:light-dark(#18231C,#F4EEDF);--soft:light-dark(#4F5C53,#AFBAAF);--line:light-dark(#E6DCC6,#2C3A31);--citrus:#F3C94A;--citrusInk:#2B2205;--mint:#A9D5C4;--mintDeep:#2E6B57;--lav:#D8C8F0;--plum:#3E2A5C;--plum2:#2F1F48;--cognac:#A0552A;--orange:#F0A066;--apricot:#F6C49A;--display:Syne,"Avenir Next",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -49,20 +49,20 @@ a{color:inherit}
 .hero::before{content:"";position:absolute;inset:auto -10% -45% auto;width:70vw;max-width:900px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(169,213,196,.18),transparent);pointer-events:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;color:var(--cream);letter-spacing:-.01em}
-.brand img{width:34px;height:34px;border-radius:9px}
+.brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1.5px rgba(251,244,228,.18)}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(251,244,228,.35);font-size:14px;font-weight:600;text-decoration:none;color:var(--cream)}
 .pill:hover{border-color:var(--citrus)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--citrus);box-shadow:0 0 0 4px rgba(243,201,74,.2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(240,160,102,.22)}
 .top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,96px);align-items:center;padding-top:clamp(32px,5vw,64px);position:relative}
 .hero h1{font-size:clamp(40px,5.2vw,66px);line-height:1.04}
-.hero h1 span{color:var(--citrus)}
+.hero h1 span{color:var(--orange)}
 .lead{font-size:clamp(17px,1.5vw,19px);color:#D6E6DD;max-width:33em;margin:22px 0 30px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="hero band" style="padding-bottom:clamp(56px,7vw,104px)">
 <div class="wrap">
 <header>
-<a class="brand" href="./"><img src="images/icon-64.png" alt="" width="34" height="34">TopNote</a>
+<a class="brand" href="./"><img src="images/icon-64.png" alt="" width="38" height="38">TopNote</a>
 <a class="pill" href="#join"><i></i>iPhone beta</a>
 </header>
 
@@ -80,7 +80,7 @@ input[type=email]{flex:1 1 230px;font:inherit;font-size:16px;padding:0 18px;bord
 input[type=email]::placeholder{color:#8A9088}
 input[type=email]:hover{border-color:#BDB39C}
 input[type=email][aria-invalid=true]{border-color:#B4472F}
-form .btn{background:var(--forest);color:var(--cream)}
+form .btn{background:var(--cognac);color:#FFF6EC}
 form :focus-visible{outline-color:var(--mintDeep)}
 form .btn:disabled{opacity:.6;cursor:default}
 fieldset{border:0;margin:0;padding:0}
@@ -90,7 +90,7 @@ legend span{font-weight:400;color:#737B74}
 .pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#EFE6D2;color:#3F4A43;font-weight:600;font-size:14px;transition:background .15s,color .15s}
 .pick:hover span{background:#E6DBC3}
-.pick input:checked+span{background:var(--forest);color:var(--cream)}
+.pick input:checked+span{background:var(--cognac);color:#FFF6EC}
 .pick input:focus-visible+span{outline:3px solid var(--mintDeep);outline-offset:2px}
 .note{font-size:14px;color:#5D665F;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -132,25 +132,35 @@ form.sent .ask{display:none}form.sent .done{display:grid}
 </div>
 
 <style>
-.stage{position:relative;justify-self:center;width:100%;max-width:340px;padding:28px 0}
-.tag{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:18px;font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);max-width:220px}
-.tag b{display:block;font-size:15px;font-weight:700;white-space:nowrap}
-.tag em{font-style:normal;font-weight:500;opacity:.8;font-size:13px}
-.tag .dot{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
-.t1{background:var(--citrus);color:var(--citrusInk);top:0;left:-28%}
-.t1 .dot{background:rgba(43,34,5,.12)}
-.t2{background:var(--mint);color:#123228;top:47%;right:-26%}
-.t2 .dot{background:rgba(18,50,40,.12)}
-.t3{background:var(--lav);color:var(--plum2);bottom:9%;left:-18%}
-.t3 .dot{background:rgba(47,31,72,.12)}
-@media(max-width:860px){.stage{max-width:300px}.t1{left:-12%}.t2{right:-12%}.t3{left:-8%}}
-@media(max-width:420px){.stage{max-width:250px}.tag{max-width:190px;padding:8px 12px 8px 8px}.tag .dot{width:28px;height:28px}.t1{left:-14%}.t2{right:-16%}.t3{left:-12%}}
+.stage{position:relative;justify-self:center;width:100%;max-width:330px;padding:32px 0}
+.screen{position:relative;border-radius:37px;overflow:hidden;background:#F5F0EA;aspect-ratio:660/1428}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.ctrl{position:absolute;right:-64px;bottom:40px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cognac);color:#FFF6EC;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);z-index:3}
+.ctrl svg{display:block}
+.ctrl .play{display:none}.stage.paused .ctrl .play{display:block}.stage.paused .ctrl .pause{display:none}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:18px;font-size:13px;line-height:1.25;box-shadow:0 18px 36px -18px rgba(0,0,0,.55);max-width:236px;z-index:2;
+  opacity:0;transform:translateY(10px) scale(.9);transition:opacity .28s ease,transform .28s ease;pointer-events:none}
+.tag b{display:block;font-size:15px;font-weight:700;text-wrap:balance}
+.tag em{display:block;font-style:normal;font-weight:500;opacity:.82}
+.tag .dot{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(0,0,0,.1)}
+.tag.on{opacity:1;transform:none;transition:opacity .42s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .5s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.c-citrus{background:var(--citrus);color:var(--citrusInk)}
+.c-mint{background:var(--mint);color:#123228}
+.c-lav{background:var(--lav);color:var(--plum2)}
+.c-plum{background:#7E5A6A;color:#F6E9EE}
+.c-cognac{background:var(--cognac);color:#FFF4E8}
+.c-cognac .dot,.c-plum .dot{background:rgba(255,255,255,.16)}
+.p1{top:7%;left:-27%}.p2{top:41%;right:-29%}.p3{bottom:17%;left:-25%}.p4{top:19%;right:-26%}
+@media(max-width:860px){.stage{max-width:300px}.p1{left:-14%}.p2{right:-14%}.p3{left:-12%}.p4{right:-12%}}
+@media(max-width:440px){.stage{max-width:236px}.tag{max-width:186px;padding:8px 11px 8px 8px;font-size:12px;border-radius:15px}.tag b{font-size:13.5px}.tag .dot{width:26px;height:26px;border-radius:9px}.tag .dot svg{width:15px;height:15px}.p1{left:-20px}.p2{right:-20px}.p3{left:-20px}.p4{right:-20px}.ctrl{right:-56px;bottom:24px}}
 </style>
-<div class="stage">
-<div class="phone"><img src="images/today.jpg" alt="TopNote’s Today screen: 49° and dry, seeing CS 456 and two others. Today’s pick is a dark green chunky knit, stone pants, tan Nikes, a rain jacket and Lattafa Honor and Glory, because CS 456 last saw the stone pants 5 days ago." width="390" height="844" fetchpriority="high"></div>
-<div class="tag t1" aria-hidden="true"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span><b>Dressed for 49°</b><em>Dry all day</em></span></div>
-<div class="tag t2" aria-hidden="true"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3 3 0 010 5.6M18.5 14.4c1.4.8 2.2 2.4 2.5 4.6"/></svg></span><span><b>Fresh for CS 456</b><em>Not seen in 5 days</em></span></div>
-<div class="tag t3" aria-hidden="true"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5M14 3v3.5"/><rect x="5.5" y="6.5" width="13" height="14.5" rx="3.5"/><path d="M9.5 12.5h5"/></svg></span><span><b>A scent to match</b><em>From your own shelf</em></span></div>
+<div class="stage" id="stage">
+<div class="phone"><div class="screen">
+<img src="video/poster.jpg" alt="" width="660" height="1428" fetchpriority="high">
+<video id="tour" muted playsinline loop preload="metadata" poster="video/poster.jpg" aria-label="A tour of TopNote: today’s pick with Tom Ford Plum Japonais, swiping through three picks, logging the outfit with one tap, what TopNote has learned, and the wardrobe of clothes and bottles."><source src="video/tour.mp4" type="video/mp4"></video>
+</div></div>
+<button class="ctrl" id="ctrl" type="button" aria-label="Pause the tour"><svg class="pause" width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.6" height="12" rx="1.2" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1.2" fill="currentColor"/></svg><svg class="play" width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 2.6v10.8a.8.8 0 001.2.7l8.6-5.4a.8.8 0 000-1.4L5.7 1.9a.8.8 0 00-1.2.7z" fill="currentColor"/></svg></button>
+<div id="tags" aria-hidden="true"></div>
 </div>
 </section>
 </div>
@@ -164,21 +174,21 @@ form.sent .ask{display:none}form.sent .done{display:grid}
 .trio figcaption h3{font-size:24px;margin-bottom:8px}
 .trio figcaption p{margin:0;font-size:16px;opacity:.85}
 .trio .phone{border-radius:40px 40px 0 0;padding:8px 8px 0;align-self:end;box-shadow:none;margin-inline:auto;width:min(100%,300px)}
-.trio .phone img{border-radius:32px 32px 0 0;aspect-ratio:390/600;object-position:top}
-.f1{background:var(--citrus);color:var(--citrusInk)}
+.trio .phone img{border-radius:32px 32px 0 0;aspect-ratio:660/1015;object-fit:cover;object-position:top}
+.f1{background:var(--apricot);color:#3E1A0E}
 .f2{background:var(--mint);color:#123228}
 .f3{background:var(--lav);color:var(--plum2)}
 @media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.trio figure{grid-template-columns:minmax(0,1fr) minmax(0,200px);grid-template-rows:auto;align-items:end}.trio figcaption{align-self:center;padding-bottom:22px}}
-@media(max-width:520px){.trio figure{grid-template-columns:minmax(0,1fr)}.trio figcaption{padding-bottom:0}.trio .phone{width:min(100%,230px)}.trio .phone img{aspect-ratio:390/470}}
+@media(max-width:520px){.trio figure{grid-template-columns:minmax(0,1fr)}.trio figcaption{padding-bottom:0}.trio .phone{width:min(100%,230px)}.trio .phone img{aspect-ratio:660/800}}
 </style>
 <section class="band how">
 <div class="wrap">
 <h2>It knows the weather, your week and your closet.</h2>
 <p class="sub">Add your clothes and bottles once. Each morning TopNote puts together three outfits with a scent, and tells you why it picked each one.</p>
 <div class="trio">
-<figure class="f1"><figcaption><h3>One tap in the morning</h3><p>Dressed for the coldest hour, dry if it rains, fresh for who you’ll see. Tap “Wearing this” and the day is logged.</p></figcaption><div class="phone"><img src="images/logged.jpg" alt="The Logged screen: the outfit stacked in its colors, this week’s mornings and how well TopNote knows you" loading="lazy" width="390" height="844"></div></figure>
-<figure class="f2"><figcaption><h3>Your closet, kept straight</h3><p>Warmth, color and dress level for every piece, and laundry that takes itself out of your picks.</p></figcaption><div class="phone"><img src="images/wardrobe.jpg" alt="Wardrobe list of tops with warmth bars and colors" loading="lazy" width="390" height="844"></div></figure>
-<figure class="f3"><figcaption><h3>It learns you</h3><p>Every morning you log teaches it what you reach for, how warm you run and how you dress for each group.</p></figcaption><div class="phone"><img src="images/taste.jpg" alt="Your taste screen showing what TopNote has picked up" loading="lazy" width="390" height="844"></div></figure>
+<figure class="f1"><figcaption><h3>One tap in the morning</h3><p>Dressed for the coldest hour, dry if it rains, fresh for who you’ll see. Tap “Wearing this” and the day is logged, scent and all.</p></figcaption><div class="phone"><img src="images/logged.jpg" alt="Today after logging: wearing the rust sweater, stone pants, tan Nikes, rain jacket and Tom Ford Plum Japonais, with How’d yesterday feel? and TopNote knows you" loading="lazy" width="660" height="1428"></div></figure>
+<figure class="f2"><figcaption><h3>Your closet, kept straight</h3><p>Warmth, color and dress level for every piece, and laundry that takes itself out of your picks.</p></figcaption><div class="phone"><img src="images/wardrobe.jpg" alt="Wardrobe list of tops with warmth bars and colors" loading="lazy" width="660" height="1428"></div></figure>
+<figure class="f3"><figcaption><h3>It learns you</h3><p>Every morning you log teaches it what you reach for, how warm you run and how you dress for each group.</p></figcaption><div class="phone"><img src="images/taste.jpg" alt="Your taste screen showing what TopNote has picked up" loading="lazy" width="660" height="1428"></div></figure>
 </div>
 </div>
 </section>
@@ -199,24 +209,31 @@ form.sent .ask{display:none}form.sent .done{display:grid}
 </section>
 
 <style>
-.last{text-align:center}
+.last{background:var(--cognac);color:#FFF4E8;text-align:center}
+.last .icon{width:88px;height:88px;border-radius:22px;margin:0 auto 22px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5),0 0 0 2px rgba(255,244,232,.25)}
 .last h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
-.last p{color:var(--soft);margin:0 auto 28px;max-width:30em}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(48px,7vw,88px)}
+.last p{color:#F6DCC6;margin:0 auto 28px;max-width:30em}
+.last .btn{background:var(--citrus);color:var(--citrusInk)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft);padding-block:24px 32px}
 footer a{color:var(--soft);text-underline-offset:3px}
 footer a:hover{color:var(--ink)}
+footer .mark{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;color:var(--ink)}
+footer .mark img{width:22px;height:22px;border-radius:6px}
 </style>
-<section class="band last" style="padding-bottom:28px">
+<section class="band last">
 <div class="wrap">
+<img class="icon" src="images/apple-touch-icon.png" alt="TopNote app icon" width="88" height="88" loading="lazy">
 <h2>Be one of the first testers.</h2>
 <p>The beta is small on purpose. Join now and help decide what TopNote becomes.</p>
 <a class="btn" href="#join" id="toJoin">Join the waitlist</a>
-<footer>
-<span>Made by <a href="https://n0va.tech">Owen Perry</a></span>
-<span>iPhone only for now</span>
-</footer>
 </div>
 </section>
+<div class="band" style="padding-block:0">
+<footer class="wrap">
+<span class="mark"><img src="images/icon-64.png" alt="" width="22" height="22">TopNote</span>
+<span>Made by <a href="https://n0va.tech">Owen Perry</a> · iPhone only for now</span>
+</footer>
+</div>
 
 <script>
 {
@@ -270,6 +287,74 @@ footer a:hover{color:var(--ink)}
       go.textContent = 'Get early access';
     }
   });
+  // The tour: tags pop out around the phone as each part of the app comes up.
+  const ICON = {
+    sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3 3 0 010 5.6M18.5 14.4c1.4.8 2.2 2.4 2.5 4.6"/>',
+    bottle: '<path d="M9 3h6M10 3v3.5M14 3v3.5"/><rect x="5.5" y="6.5" width="13" height="14.5" rx="3.5"/><path d="M9.5 12.5h5"/>',
+    cards: '<rect x="3" y="6" width="12" height="14" rx="3"/><path d="M18 8.5v9M21 10.5v5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
+    week: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8" fill="none"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>',
+    basket: '<path d="M4 9h16l-1.6 10a2 2 0 01-2 1.7H7.6a2 2 0 01-2-1.7z"/><path d="M9 9l3-5 3 5"/>',
+    thermo: '<path d="M10 4a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 10v6"/>',
+    drop: '<path d="M12 3s6 6.4 6 11a6 6 0 01-12 0c0-4.6 6-11 6-11z"/>',
+  };
+  const SCENES = [['today', 0], ['picks', 3.2], ['log', 8.0], ['logged', 10.9], ['taste', 14.1], ['wardrobe', 19.9], ['scents', 22.75]];
+  const TAGS = [
+    ['today picks', 'citrus', 'p1', 'sun', 'Dressed for 48°', 'Dry all day, 9 AM–10 PM'],
+    ['today', 'mint', 'p2', 'people', 'Fresh for CS 456', 'Not seen in 5 days'],
+    ['today picks', 'plum', 'p3', 'bottle', 'Tom Ford Plum Japonais', 'Picked for a cool day'],
+    ['picks', 'cognac', 'p4', 'cards', 'Three picks a day', 'Swipe for another look'],
+    ['logged', 'citrus', 'p1', 'check', 'Logged in one tap', 'Outfit and scent, done'],
+    ['logged', 'mint', 'p2', 'week', '3 of 7 this week', 'Miss a day, keep the week'],
+    ['logged', 'lav', 'p3', 'spark', 'Knows your style', 'Learns from every morning'],
+    ['taste', 'lav', 'p1', 'spark', 'What it’s picked up', 'You run cold, so it dresses you warmer'],
+    ['taste', 'cognac', 'p2', 'lock', 'Learns on your phone', 'No account, nothing uploaded'],
+    ['wardrobe', 'citrus', 'p3', 'thermo', 'Warmth at a glance', 'Every piece, 1 to 5'],
+    ['wardrobe', 'mint', 'p2', 'basket', 'Laundry sorts itself', 'Worn pieces step aside'],
+    ['scents', 'plum', 'p3', 'bottle', 'Your shelf, by family', 'Each bottle knows its weather'],
+    ['scents', 'cognac', 'p4', 'drop', 'Matched to the weather', 'Warm days, cool days'],
+  ];
+  const stage = document.getElementById('stage');
+  const video = document.getElementById('tour');
+  const ctrl = document.getElementById('ctrl');
+  const box = document.getElementById('tags');
+  box.innerHTML = TAGS.map(([sc, c, p, i, b, e]) => `<div class="tag c-${c} ${p}" data-s="${sc}"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg></span><span><b>${b}</b><em>${e}</em></span></div>`).join('');
+  const tags = [...box.children];
+  let scene = '';
+  const show = (name) => {
+    if (name === scene) return;
+    scene = name;
+    let k = 0;
+    for (const t of tags) {
+      const on = t.dataset.s.split(' ').includes(name);
+      if (on) t.style.setProperty('--d', `${0.12 + 0.16 * k++}s`);
+      t.classList.toggle('on', on);
+    }
+  };
+  const sceneAt = (time) => SCENES.reduce((cur, [n, at]) => (time >= at ? n : cur), 'today');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = still.matches, visible = true;
+  const sync = () => {
+    stage.classList.toggle('paused', video.paused);
+    ctrl.setAttribute('aria-label', video.paused ? 'Play the tour' : 'Pause the tour');
+  };
+  const want = () => {
+    if (!userPaused && visible) video.play().catch(() => sync());
+    else video.pause();
+  };
+  const tick = () => { show(sceneAt(video.currentTime)); requestAnimationFrame(tick); };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  ctrl.addEventListener('click', () => { userPaused = !video.paused ? true : false; want(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; want(); }, { threshold: 0.25 }).observe(stage);
+  still.addEventListener('change', () => { userPaused = still.matches; want(); });
+  show('today');
+  sync();
+  requestAnimationFrame(tick);
+
   // Links to the form land with the cursor in the email box.
   document.querySelectorAll('a[href="#join"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => { if (!form.classList.contains('sent')) email.focus({ preventScroll: true }); }, 450)));
 }
