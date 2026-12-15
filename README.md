@@ -13,3 +13,8 @@ admin token, or ask me to add a page for it.
 ## Tracking where people came from
 
 Share links with `?ref=reddit`, `?ref=tiktok` and so on. The tag is saved with each signup.
+
+## Fonts
+
+Headings use Syne, served from `fonts/` (SIL Open Font License, see `fonts/OFL.txt`), so the page
+doesn't load anything from Google.

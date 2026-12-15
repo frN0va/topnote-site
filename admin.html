@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopNote waitlist admin</title>
-<meta name="claude:search" content="The admin page for TopNote's beta waitlist. After signing in, the owner sees everyone who joined with their answers and source, can search and filter the list, copy emails for TestFlight invites, download a CSV and remove a signup. Linen and cognac colors, like a simple dashboard table.">
+<meta name="claude:search" content="The admin page for TopNote's beta waitlist. After signing in, the owner sees everyone who joined with their answers and source, can search and filter the list, copy emails for TestFlight invites, download a CSV and remove a signup. Cream and forest green with a bold grotesque title, like a simple dashboard table.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F7F3EE,#1C1714);--el:light-dark(#EDE5DA,#2A231E);--card:light-dark(#FFFFFF,#2A231E);--ink:light-dark(#2B211C,#F3ECE4);--soft:light-dark(#6A5C51,#A89A8E);--acc:light-dark(#A0552A,#D98A4E);--on:light-dark(#FFFFFF,#1C1714);--line:light-dark(#D9CFC2,#4A3F37);--bad:light-dark(#A63A2A,#EE8A78);--serif:ui-serif,"New York",Georgia,serif}
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(fonts/syne-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#FBF4E4,#111A15);--el:light-dark(#EFE6D2,#22302A);--card:light-dark(#FFFDF7,#1A261F);--ink:light-dark(#18231C,#F4EEDF);--soft:light-dark(#4F5C53,#AFBAAF);--acc:light-dark(#1D4634,#F3C94A);--on:light-dark(#FBF4E4,#2B2205);--line:light-dark(#E6DCC6,#2C3A31);--bad:light-dark(#B4472F,#EE8A78);--display:Syne,"Avenir Next",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1100px;margin-inline:auto;display:grid;gap:24px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0}
 button,.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:0 18px;min-height:44px;background:var(--acc);color:var(--on);cursor:pointer}
 button.quiet{background:var(--el);color:var(--ink)}
 button:disabled{opacity:.6;cursor:default}
 input,select{font:inherit;font-size:16px;padding:0 14px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+::selection{background:#F3C94A;color:#2B2205}
 .muted{color:var(--soft);font-size:14px;margin:0}
 .err{color:var(--bad);font-size:14px;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,7 +34,7 @@ input,select{font:inherit;font-size:16px;padding:0 14px;min-height:44px;border-r
 
 <style>
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none}
 .brand img{width:28px;height:28px;border-radius:7px}
 #signin{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px;max-width:440px}
 #signin .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -62,7 +64,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .stat span{font-size:13px;color:var(--soft)}
 .bars{display:grid;gap:6px;margin-top:8px}
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
-.bar i{display:block;height:8px;border-radius:4px;background:var(--acc)}
+.bar i{display:block;height:8px;border-radius:4px;background:light-dark(#2E6B57,#A9D5C4)}
 .bar em{font-style:normal;text-align:right}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tools input{flex:1 1 220px}
@@ -90,7 +92,7 @@ td.email{white-space:normal;overflow-wrap:anywhere;font-weight:600}
 td .x{background:none;color:var(--bad);font-weight:600;padding:0 10px;min-height:36px}
 .empty{padding:32px;text-align:center;color:var(--soft)}
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:24px;max-width:400px}
-dialog::backdrop{background:rgba(28,23,20,.45)}
+dialog::backdrop{background:rgba(17,26,21,.5)}
 dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 #del{background:var(--bad)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
